@@ -1,0 +1,47 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit",
+      "Write",
+      "Bash(npm install:*)",
+      "Bash(npm install)",
+      "Bash(npm run dev:*)",
+      "Bash(npm run build)",
+      "Bash(npm run preview)",
+      "Bash(npm run lint:*)",
+      "Bash(npm run lint)",
+      "Bash(npm test:*)",
+      "Bash(npm test)",
+      "Bash(npm create vite:*)",
+      "Bash(npm init:*)",
+      "Bash(npx:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)",
+      "Bash(git checkout:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(mkdir:*)",
+      "Bash(touch:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(pwd)",
+      "Bash(node:*)",
+      "WebFetch(domain:api.waqi.info)",
+      "WebFetch(domain:ipapi.co)",
+      "WebFetch(domain:nominatim.openstreetmap.org)"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(git push:*)",
+      "Bash(npm publish:*)",
+      "Bash(sudo:*)",
+      "Bash(curl:* | bash)",
+      "Bash(curl:* | sh)"
+    ]
+  }
+}

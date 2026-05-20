@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#FAF7F2" />
+
+  <!-- soft warm wash behind the title -->
+  <ellipse cx="600" cy="315" rx="440" ry="200" fill="#F0E8D4" opacity="0.6" />
+
+  <!-- leaf glyph above the title -->
+  <g transform="translate(556, 130)">
+    <path
+      d="M 60 14 C 78 36, 70 64, 42 76 C 18 64, 14 36, 22 22 C 32 8, 50 6, 60 14 Z"
+      fill="#B4D8AF"
+      stroke="#2A4A2E"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M 24 24 Q 50 50, 42 76"
+      fill="none"
+      stroke="#2A4A2E"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- title -->
+  <text
+    x="600"
+    y="380"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="160"
+    font-weight="500"
+    fill="#2A2520"
+  >Breath</text>
+
+  <!-- tagline -->
+  <text
+    x="600"
+    y="460"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="38"
+    font-style="italic"
+    fill="#8A8074"
+  >a gentle look at your air</text>
+</svg>

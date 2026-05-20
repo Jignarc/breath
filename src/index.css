@@ -1,0 +1,199 @@
+/**
+ * index.css — Tailwind base + design tokens + ambient animations.
+ * Seven independent rhythms drive the page's "alive" feel:
+ *   - page-warmth (10s)         — page bg drifts cream ↔ warmer cream.
+ *   - breath (6s)               — AqiCard scale + opacity wave.
+ *   - glow (4s, outer halo)     — broad blurred aura radiating from card.
+ *   - glow-inner (5s, inner)    — tight halo, offset cadence (candle-core feel).
+ *   - nibble-breath (7s)        — big nibble number opacity dim.
+ *   - particle-drift (20–35s)   — 18 floating motes in two depth tiers.
+ *   - skeleton-pulse (1.8s)     — loading placeholders, only on .skeleton.
+ * Cycles are deliberately mismatched so they never visibly sync,
+ * creating organic rather than mechanical motion. All gated behind
+ * prefers-reduced-motion: no-preference.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-cream: #FAF7F2;
+  --color-ink: #2A2520;
+  --color-muted: #8A8074;
+}
+
+/* Hide the scrollbar visually but keep scrolling functional on small viewports. */
+html,
+body {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes page-warmth {
+  0%,
+  100% {
+    background-color: #FAF7F2;
+  }
+  50% {
+    background-color: #F0E8D4;
+  }
+}
+
+@keyframes breath {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.85;
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes glow-inner {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes nibble-breath {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    background-color: #EDE7DD;
+  }
+  50% {
+    background-color: #F4F0E8;
+  }
+}
+
+@keyframes particle-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(15px, calc(-25vh - 5px), 0);
+  }
+  50% {
+    transform: translate3d(0, calc(-50vh - 10px), 0);
+  }
+  75% {
+    transform: translate3d(-15px, calc(-75vh - 15px), 0);
+  }
+  100% {
+    transform: translate3d(0, calc(-100vh - 20px), 0);
+  }
+}
+
+.skeleton {
+  background-color: #EDE7DD;
+}
+
+.aqi-card {
+  isolation: isolate;
+  border: 1px solid var(--card-border, #E8E0D4);
+  box-shadow:
+    0 8px 24px rgba(80, 60, 40, 0.12),
+    0 2px 6px rgba(80, 60, 40, 0.08);
+  transition:
+    box-shadow 200ms ease-out,
+    background-color 500ms ease-out,
+    color 500ms ease-out,
+    border-color 500ms ease-out;
+}
+
+.aqi-card-frame {
+  cursor: pointer;
+  transition: transform 200ms ease-out;
+}
+
+.aqi-card-frame:disabled {
+  cursor: default;
+}
+
+.aqi-card-frame:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.aqi-card-frame:not(:disabled):hover .aqi-card {
+  box-shadow:
+    0 12px 32px rgba(80, 60, 40, 0.18),
+    0 4px 8px rgba(80, 60, 40, 0.12);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-warmth {
+    animation: page-warmth 10s ease-in-out infinite;
+  }
+
+  .aqi-card {
+    animation: breath 6s ease-in-out infinite;
+  }
+
+  .aqi-card::before {
+    content: '';
+    position: absolute;
+    inset: -32px;
+    z-index: -1;
+    background-color: var(--glow-color, inherit);
+    filter: blur(50px);
+    border-radius: inherit;
+    animation: glow 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .aqi-card::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    z-index: -1;
+    background-color: var(--glow-color, inherit);
+    filter: blur(15px);
+    border-radius: inherit;
+    animation: glow-inner 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .nibble-number {
+    animation: nibble-breath 7s ease-in-out infinite;
+  }
+
+  .air-particle {
+    animation-name: particle-drift;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    /* duration + delay set per-particle via inline style */
+  }
+
+  .skeleton {
+    animation: skeleton-pulse 1.8s ease-in-out infinite;
+  }
+}
